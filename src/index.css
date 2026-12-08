@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-obsidian: #07090d;
+  --bg-mineral: #0d1118;
+  --ink-primary: #f3f5f8;
+  --ink-secondary: #c2cbd8;
+  --ink-muted: #9aa6b8;
+  --accent-primary: #7cc4e8;
+  --accent-rgb: 124, 196, 232;
+  --glass-blur: 20px;
+  --glass-rim: 0.24;
+  --glass-bg: rgba(8, 11, 17, 0.78);
+  --hairline-solid: rgba(243, 245, 248, 0.11);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-primary);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Interactive pointer affordance across native and semantic controls */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Smoked beveled glass instrument surface */
+.glass-instrument {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.5);
+  border: 1px solid rgba(243, 245, 248, var(--glass-rim));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 48px -28px rgba(0, 0, 0, 0.72);
+}
+
+/* Solid mineral obsidian panel contrasting against smoked glass */
+.obsidian-panel {
+  background-color: var(--bg-mineral);
+  border: 1px solid var(--hairline-solid);
+}
+
+/* Flat pointer-reactive specular edge sheen (fine pointers only) */
+.specular-card {
+  position: relative;
+  --mx: 50%;
+  --my: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .specular-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(
+      340px circle at var(--mx) var(--my),
+      rgba(var(--accent-rgb), 0.48),
+      rgba(243, 245, 248, 0.12) 45%,
+      transparent 72%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .specular-card:hover::before {
+    opacity: 1;
+  }
+
+  .specular-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      420px circle at var(--mx) var(--my),
+      rgba(var(--accent-rgb), 0.08),
+      transparent 60%
+    );
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .specular-card:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Custom optical range input with 44px touch height */
+.optical-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+}
+
+.optical-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(243, 245, 248, 0.16);
+}
+
+.optical-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.optical-range:hover::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.optical-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(243, 245, 248, 0.16);
+}
+
+.optical-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specular-card::before,
+  .specular-card::after,
+  .optical-range::-webkit-slider-thumb {
+    transition: none;
+  }
+}
