@@ -6,6 +6,7 @@ const FOOTER_LINKS = [
   { label: 'Top', href: '#top' },
   { label: 'Optics', href: '#optics' },
   { label: 'Playground', href: '#playground' },
+  { label: 'Samples', href: '#samples' },
   { label: 'Architecture', href: '#architecture' },
   { label: 'Access', href: '#access' },
 ] as const;

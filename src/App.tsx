@@ -6,6 +6,8 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { OpticalLayersStage } from './components/OpticalLayersStage';
 import { LivePlayground } from './components/LivePlayground';
+import { LiquidImageSection } from './components/LiquidImageSection';
+import { KineticStudiesSection } from './components/KineticStudiesSection';
 import { ArchitectureSection } from './components/ArchitectureSection';
 import { AccessSection } from './components/AccessSection';
 import { Footer } from './components/Footer';
@@ -23,6 +25,8 @@ function StudioShell() {
         <HeroSection />
         <OpticalLayersStage />
         <LivePlayground />
+        <LiquidImageSection />
+        <KineticStudiesSection />
         <ArchitectureSection />
         <AccessSection />
       </main>

@@ -13,6 +13,7 @@ import { BrandMark } from './BrandMark';
 const NAV_ITEMS = [
   { label: 'Optics', href: '#optics' },
   { label: 'Playground', href: '#playground' },
+  { label: 'Samples', href: '#samples' },
   { label: 'Architecture', href: '#architecture' },
 ] as const;
 
